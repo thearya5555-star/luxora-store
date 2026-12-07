@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171717">
+<meta name="description" content="Discover premium fashion, accessories and home essentials at LUXORA.">
+<title>LUXORA | Premium Store</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:#f4f0e6;
+ color:#211f1b;
+ font-family:Georgia,serif;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{
+ background:#171717;
+ color:white;
+ text-align:center;
+ padding:35px 15px;
+}
+header h1{
+ font-size:clamp(36px,9vw,58px);
+ letter-spacing:9px;
+ margin:10px 0;
+}
+header p{letter-spacing:3px;font-size:13px}
+nav{
+ background:#222;
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:22px;
+ padding:16px 8px;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+nav a,nav button{
+ color:white;
+ text-decoration:none;
+ background:none;
+ border:0;
+ font-size:14px;
+}
+nav a:hover,nav button:hover{color:#c5a46d}
+.hero{
+ text-align:center;
+ padding:55px 15px;
+}
+.hero h2{font-size:clamp(30px,7vw,48px);margin:10px}
+.hero p{font-size:19px;color:#625c50}
+.gold{
+ display:inline-block;
+ background:#a98b5b;
+ color:white;
+ border:0;
+ padding:13px 27px;
+ text-decoration:none;
+ margin-top:15px;
+}
+.section-title{
+ text-align:center;
+ font-size:32px;
+ margin:35px 0;
+ letter-spacing:2px;
+}
+.toolbar{
+ max-width:1100px;
+ margin:15px auto;
+ padding:0 15px;
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ justify-content:center;
+}
+.toolbar input{
+ padding:12px;
+ border:1px solid #bbb;
+ background:white;
+ width:min(100%,300px);
+}
+.toolbar button{
+ padding:10px 15px;
+ border:1px solid #222;
+ background:transparent;
+}
+.toolbar button.active{
+ background:#171717;
+ color:white;
+}
+.products{
+ max-width:1100px;
+ margin:auto;
+ padding:10px 15px 35px;
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:22px;
+}
+.card{
+ background:white;
+ padding-bottom:18px;
+ box-shadow:0 3px 12px #0000000c;
+}
+.card img{
+ width:100%;
+ height:220px;
+ object-fit:cover;
+ display:block;
+}
+.card h3,.card p,.price,.card button{margin-left:17px;margin-right:17px}
+.card h3{font-size:22px;margin-top:18px}
+.card p{color:#666;min-height:20px}
+.price{font-weight:bold;font-size:20px}
+.card button,.black-btn{
+ background:#171717;
+ color:white;
+ border:0;
+ padding:12px 20px;
+}
+.card button:hover,.black-btn:hover{background:#a98b5b}
+.cart-section{
+ max-width:900px;
+ margin:35px auto;
+ padding:25px 18px;
+ background:white;
+}
+.cart-item{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+ padding:17px 0;
+ border-bottom:1px solid #ddd;
+}
+.cart-item h3{margin:0 0 8px}
+.cart-controls{display:flex;gap:8px;align-items:center}
+.cart-controls button{
+ border:0;
+ background:#171717;
+ color:white;
+ padding:9px 14px;
+}
+.cart-controls .remove{background:#922d2d}
+.total{font-size:28px;font-weight:bold;margin-top:25px}
+.cart-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.outline-btn{
+ padding:12px 18px;
+ background:white;
+ border:1px solid #171717;
+}
+.checkout{
+ display:none;
+ margin-top:25px;
+ padding:20px;
+ background:#f4f0e6;
+}
+.checkout.show{display:block}
+.checkout input,.checkout textarea{
+ width:100%;
+ padding:13px;
+ margin:8px 0 15px;
+ border:1px solid #aaa;
+ background:white;
+}
+.about{
+ text-align:center;
+ padding:55px 20px;
+ max-width:850px;
+ margin:auto;
+}
+.about h2{font-size:36px}
+.about p{font-size:19px;line-height:1.7;color:#655f54}
+footer{
+ background:#171717;
+ color:white;
+ text-align:center;
+ padding:28px 15px;
+ margin-top:35px;
+}
+.empty{text-align:center;color:#777;padding:20px}
+.notice{
+ text-align:center;
+ padding:12px;
+ background:#e8dfcd;
+ margin:12px 0;
+}
+@media(max-width:500px){
+ nav{gap:15px}
+ nav a,nav button{font-size:12px}
+ .card img{height:230px}
+ .cart-section{margin:20px 10px}
+ .cart-item{align-items:flex-start}
+}
+</style>
+</head>
+
+<body>
+
+<header id="home">
+ <h1>LUXORA</h1>
+ <p>THE ART OF PREMIUM LIVING</p>
+</header>
+
+<nav>
+ <a href="#home">HOME</a>
+ <a href="#collection">SHOP</a>
+ <a href="#about">ABOUT</a>
+ <a href="#cart">🛒 CART (<span id="cartCount">0</span>)</a>
+</nav>
+
+<section class="hero">
+ <h2>Discover Your Style</h2>
+ <p>Premium products. Timeless design.</p>
+ <a class="gold" href="#collection">EXPLORE COLLECTION</a>
+</section>
+
+<h2 class="section-title" id="collection">OUR COLLECTION</h2>
+
+<div class="toolbar">
+ <input id="search" type="search" placeholder="Search products..." oninput="renderProducts()">
+ <button class="active" onclick="setCategory('All',this)">All</button>
+ <button onclick="setCategory('Accessories',this)">Accessories</button>
+ <button onclick="setCategory('Fashion',this)">Fashion</button>
+ <button onclick="setCategory('Lifestyle',this)">Lifestyle</button>
+</div>
+
+<div class="products" id="products"></div>
+
+<section class="cart-section" id="cart">
+ <h2>YOUR SHOPPING CART 🛒</h2>
+ <div id="cartItems"></div>
+ <div class="total" id="total">Total: ₹0</div>
+
+ <div class="cart-actions">
+  <button class="black-btn" onclick="showCheckout()">CONTINUE TO CHECKOUT</button>
+  <button class="outline-btn" onclick="clearCart()">CLEAR CART</button>
+ </div>
+
+ <div class="checkout" id="checkout">
+  <h2>Order Details</h2>
+  <form onsubmit="placeOrder(event)">
+   <label>Full name</label>
+   <input id="customerName" required placeholder="Enter your name">
+
+   <label>Phone number</label>
+   <input id="customerPhone" type="tel" required pattern="[0-9]{10}" placeholder="10-digit mobile number">
+
+   <label>Delivery address</label>
+   <textarea id="customerAddress" required rows="3" placeholder="Enter your delivery address"></textarea>
+
+   <button class="black-btn" type="submit">PREPARE MY ORDER</button>
+  </form>
+  <div id="orderResult"></div>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <h2>About LUXORA</h2>
+ <p>
+  Bringing together fashion, technology and timeless home essentials.
+  Our vision is to make premium style accessible to everyone.
+ </p>
+ <p><strong>LUXORA — Quality. Elegance. Lifestyle.</strong></p>
+</section>
+
+<footer>
+ <h2>LUXORA</h2>
+ <p>THE ART OF PREMIUM LIVING</p>
+ <p>© 2026 LUXORA. All rights reserved.</p>
+ <p>Thank you for visiting our store.</p>
+</footer>
+
+<script>
+const products=[
+ {
+  id:1,name:"Classic Watch",category:"Accessories",
+  description:"Elegant everyday design",
+  price:999,
+  image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700"
+ },
+ {
+  id:2,name:"Premium Sneakers",category:"Fashion",
+  description:"Comfort meets style",
+  price:1499,
+  image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700"
+ },
+ {
+  id:3,name:"Urban Backpack",category:"Lifestyle",
+  description:"Designed for everyday use",
+  price:799,
+  image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700"
+ },
+ {
+  id:4,name:"Classic Sunglasses",category:"Accessories",
+  description:"A timeless finishing touch",
+  price:599,
+  image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=700"
+ },
+ {
+  id:5,name:"Leather Handbag",category:"Fashion",
+  description:"Simple and elegant",
+  price:1299,
+  image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700"
+ },
+ {
+  id:6,name:"Decor Vase",category:"Lifestyle",
+  description:"Beautiful home decoration",
+  price:899,
+  image:"https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=700"
+ }
+];
+
+let cart=JSON.parse(localStorage.getItem("luxoraCart")||"[]");
+let category="All";
+
+function money(n){
+ return "₹"+n.toLocaleString("en-IN");
+}
+
+function saveCart(){
+ localStorage.setItem("luxoraCart",JSON.stringify(cart));
+}
+
+function renderProducts(){
+ const search=document.getElementById("search").value.toLowerCase();
+ const filtered=products.filter(p=>
+  (category==="All"||p.category===category)&&
+  (p.name.toLowerCase().includes(search)||
+   p.description.toLowerCase().includes(search))
+ );
+
+ document.getElementById("products").innerHTML=
+ filtered.length?filtered.map(p=>`
+  <article class="card">
+   <img src="${p.image}" alt="${p.name}" loading="lazy">
+   <h3>${p.name}</h3>
+   <p>${p.description}</p>
+   <p>${p.category}</p>
+   <div class="price">${money(p.price)}</div>
+   <button onclick="addToCart(${p.id})">ADD TO CART</button>
+  </article>
+ `).join(""):'<p class="empty">No products found.</p>';
+}
+
+function setCategory(value,button){
+ category=value;
+ document.querySelectorAll(".toolbar button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderProducts();
+}
+
+function addToCart(id){
+ const item=cart.find(p=>p.id===id);
+ if(item)item.quantity++;
+ else cart.push({id,quantity:1});
+ updateCart();
+ alert("Product added to your cart!");
+}
+
+function changeQuantity(id,change){
+ const item=cart.find(p=>p.id===id);
+ if(!item)return;
+ item.quantity+=change;
+ if(item.quantity<=0){
+  cart=cart.filter(p=>p.id!==id);
+ }
+ updateCart();
+}
+
+function removeItem(id){
+ cart=cart.filter(p=>p.id!==id);
+ updateCart();
+}
+
+function clearCart(){
+ if(!cart.length)return;
+ if(confirm("Are you sure you want to clear your cart?")){
+  cart=[];
+  updateCart();
+ }
+}
+
+function updateCart(){
+ saveCart();
+
+ document.getElementById("cartCount").textContent=
+ cart.reduce((sum,p)=>sum+p.quantity,0);
+
+ const container=document.getElementById("cartItems");
+
+ if(!cart.length){
+  container.innerHTML='<p class="empty">Your cart is empty. Start shopping!</p>';
+ }else{
+  container.innerHTML=cart.map(item=>{
+   const p=products.find(x=>x.id===item.id);
+   if(!p)return "";
+   return `
+    <div class="cart-item">
+     <div>
+      <h3>${p.name}</h3>
+      <div>${money(p.price)} each</div>
+      <p>Quantity: ${item.quantity}</p>
+      <strong>${money(p.price*item.quantity)}</strong>
+     </div>
+     <div class="cart-controls">
+      <button onclick="changeQuantity(${p.id},-1)">−</button>
+      <button onclick="changeQuantity(${p.id},1)">+</button>
+      <button class="remove" onclick="removeItem(${p.id})">Remove</button>
+     </div>
+    </div>
+   `;
+  }).join("");
+ }
+
+ const total=cart.reduce((sum,item)=>{
+  const p=products.find(x=>x.id===item.id);
+  return sum+(p?p.price*item.quantity:0);
+ },0);
+
+ document.getElementById("total").textContent="Total: "+money(total);
+ document.getElementById("checkout").classList.remove("show");
+ document.getElementById("orderResult").innerHTML="";
+}
+
+function showCheckout(){
+ if(!cart.length){
+  alert("Please add products to your cart first.");
+  return;
+ }
+ document.getElementById("checkout").classList.add("show");
+ document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
+}
+
+function placeOrder(event){
+ event.preventDefault();
+
+ if(!cart.length){
+  alert("Your cart is empty.");
+  return;
+ }
+
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+
+ if(!name||!phone||!address)return;
+
+ const lines=cart.map(item=>{
+  const p=products.find(x=>x.id===item.id);
+  return p?`${p.name} x ${item.quantity} = ${money(p.price*item.quantity)}`:"";
+ }).filter(Boolean);
+
+ const total=cart.reduce((sum,item)=>{
+  const p=products.find(x=>x.id===item.id);
+  return sum+(p?p.price*item.quantity:0);
+ },0);
+
+ const order=
+ `LUXORA ORDER REQUEST\n\nName: ${name}\nPhone: ${phone}\nAddress: ${address}\n\n${lines.join("\n")}\n\nTotal: ${money(total)}\n\nThis is an order request, not a confirmed payment.`;
+
+ const result=document.getElementById("orderResult");
+ result.innerHTML=`
+  <div class="notice">
+   <h3>Order request prepared!</h3>
+   <p>Your order details are ready. Copy them and send them to the store owner.</p>
+   <button class="black-btn" onclick="copyOrder()">COPY ORDER DETAILS</button>
+  </div>
+ `;
+ window.luxoraOrder=order;
+}
+
+function copyOrder(){
+ if(!window.luxoraOrder)return;
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(window.luxoraOrder)
+   .then(()=>alert("Order details copied!"))
+   .catch(()=>alert("Please copy the order details manually."));
+ }else{
+  alert("Clipboard unavailable. Please copy the order details manually.");
+ }
+}
+
+renderProducts();
+updateCart();
+</script>
+
+</body>
+</html>
